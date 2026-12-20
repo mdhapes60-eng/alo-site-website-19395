@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>নেম ডিজাইন বিডি</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  /* Base styles */
+  body{font-family:system-ui, sans-serif;line-height:1.5;margin:0;background:#f4f4f4;color:#333}
+  h1{font-size:1.75rem;margin:0}
+  header{background:#004b8d;color:white;padding:1rem 1.5rem;text-align:center}
+  main{padding:1.5rem}
+  form{display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1rem}
+  label{font-weight:bold}
+  .visually-hidden{position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);overflow:hidden;height:1px;width:1px;margin:-1px;padding:0;border:0}
+  input[type="text"]{font-size:1rem;padding:0.75rem;border:2px solid #ccc;border-radius:4px;flex:1}
+  button{font-size:1rem;padding:0.75rem;border:none;background:#004b8d;color:white;border-radius:4px;cursor:pointer}
+  button:hover{background:#003d73}
+  /* Results grid */
+  #results{display:grid;gap:1rem}
+  @media(min-width:600px){#results{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:900px){#results{grid-template-columns:repeat(3,1fr)}}
+  /* Name styles */
+  .design{background:white;border:1px solid #ddd;padding:1rem;border-radius:6px;text-align:center;font-size:1.2rem}
+  .design.font-serif{font-family:Georgia, serif}
+  .design.font-sans{font-family:Arial, Helvetica, sans-serif}
+  .design.font-mono{font-family:monospace}
+  .design.font-cursive{font-family:Brush Script MT, cursive}
+  .design.font-stylish{font-family:"Comic Sans MS", cursive, sans-serif;color:#e91e63}
+  .design.font-italic{font-style:italic}
+  .design.font-bold{font-weight:bold}
+  .design.font-large{font-size:1.8rem}
+  .design.color-red{color:#d32f2f}
+  .design.color-blue{color:#1976d2}
+  .design.color-green{color:#388e3c}
+  .design.color-purple{color:#7b1fa2}
+</style>
+</head>
+<body>
+<header>
+  <h1>নেম ডিজাইন বিডি</h1>
+</header>
+<main>
+  <form id="nameForm" role="search" autocomplete="off">
+    <label for="nameInput" class="visually-hidden">নাম লিখুন</label>
+    <input type="text" id="nameInput" name="name" placeholder="আপনার নাম লিখুন" required>
+    <button type="submit">দেখান</button>
+  </form>
+  <section id="results" aria-live="polite" role="region" aria-label="নামের বিভিন্ন ডিজাইন">
+    <!-- Generated designs will appear here -->
+  </section>
+</main>
+<script>
+  (function(){
+    const form=document.getElementById('nameForm');
+    const input=document.getElementById('nameInput');
+    const results=document.getElementById('results');
+
+    function clearResults(){
+      results.innerHTML='';
+    }
+
+    function createDesign(name, classes){
+      const div=document.createElement('div');
+      div.className='design '+classes;
+      div.textContent=name;
+      return div;
+    }
+
+    function displayDesigns(name){
+      clearResults();
+      const designs=[
+        {cls:'font-serif'},
+        {cls:'font-sans'},
+        {cls:'font-mono'},
+        {cls:'font-cursive'},
+        {cls:'font-stylish'},
+        {cls:'font-italic'},
+        {cls:'font-bold'},
+        {cls:'font-large'},
+        {cls:'color-red'},
+        {cls:'color-blue'},
+        {cls:'color-green'},
+        {cls:'color-purple'}
+      ];
+      designs.forEach(d=>results.appendChild(createDesign(name,d.cls)));
+    }
+
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      const name=input.value.trim();
+      if(name){
+        displayDesigns(name);
+      } else {
+        clearResults();
+      }
+    });
+
+    // Optional: submit on pressing Enter in input field
+    input.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){
+        e.preventDefault();
+        form.dispatchEvent(new Event('submit'));
+      }
+    });
+  })();
+</script>
+</body>
+</html>
